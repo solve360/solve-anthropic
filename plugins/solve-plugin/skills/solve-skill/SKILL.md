@@ -155,7 +155,7 @@ Before you start:
 - Read `solve360_docs("activity")`, as for any activity.
 - Pick a valid parent. Files can **only** be added to a record (`Record > File`) or to a task (`Record > Task List > Task > File`). **Never** add a file to any other activity.
 - Photos can **only** be added to a Photo List (`Record > Photo List > Photo`). **Never** add a photo to any other record or activity.
-- You need the file at a local path you can read, a shell that can run `curl`, and network access. If any of these is missing, tell the user you cannot upload the file and stop. **Never** create the File activity in that case.
+- You need the file at a local path you can read, a shell that can run `curl`, and network access to the host of the upload URL (`data.action` in step 2), which is one of the S3 hosts listed under "Rules for Reading Files Stored in Solve CRM". If any of these is missing, tell the user you cannot upload the file and stop. **Never** create the File activity in that case.
 
 Handle **one file at a time**. Finish every step for one file before starting the next. **Never** create several File activities first and upload afterwards: the upload URL is short-lived.
 
@@ -235,7 +235,7 @@ If the download never reaches the host — DNS failure, connection refused, requ
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.
-3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link (only that host, never a wildcard):
+3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link, which is one of the S3 hosts listed above. Name only that one host. **Never** suggest a wildcard, a whole domain, or turning off or widening network restrictions:
 
    > To let Claude read files stored in Solve CRM:
    > 1. Go to **Settings > Capabilities > Domain allowlist** and add `<host>`.
