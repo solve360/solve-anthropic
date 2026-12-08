@@ -210,20 +210,35 @@ If `categories` argument is not empty, `itemtypes` argument **MUST be one of**: 
 
 This section applies **only if you are Claude** (the AI model made by Anthropic) **running in the Claude app** (Claude Code, claude.ai on the web, Claude desktop, or Cowork). If you are a different model, skip this section.
 
-File and Photo activities returned by Solve CRM MCP tools link to files hosted on `*.amazonaws.com`.
+File and Photo activities returned by Solve CRM MCP tools link to files hosted on Amazon S3. The link's host is exactly one of these, depending on where the user's Solve CRM data is stored:
+
+- `s3.amazonaws.com`
+- `s3-us-east-2.amazonaws.com`
+- `s3-us-west-1.amazonaws.com`
+- `s3-us-west-2.amazonaws.com`
+- `s3-ca-central-1.amazonaws.com`
+- `s3-ap-south-1.amazonaws.com`
+- `s3-ap-northeast-1.amazonaws.com`
+- `s3-ap-northeast-2.amazonaws.com`
+- `s3-ap-southeast-1.amazonaws.com`
+- `s3-ap-southeast-2.amazonaws.com`
+- `s3-eu-central-1.amazonaws.com`
+- `s3-eu-west-1.amazonaws.com`
+- `s3-eu-west-2.amazonaws.com`
+- `s3-sa-east-1.amazonaws.com`
 
 **Always** download the file in the code execution sandbox (with `curl`, for example), then open the downloaded copy there — view images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
 
-Reading a file this way requires `*.amazonaws.com` on the user's Claude domain allowlist.
+Reading a file this way requires the link's host (for example `s3-ca-central-1.amazonaws.com`) on the user's Claude domain allowlist.
 
 If the download never reaches the host — DNS failure, connection refused, request blocked by the proxy — the domain is not allowed. You **MUST**:
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.
-3. Tell the user you cannot read the file yet and show them these instructions:
+3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link (only that host, never a wildcard):
 
    > To let Claude read files stored in Solve CRM:
-   > 1. Go to **Settings > Capabilities > Domain allowlist** and add `*.amazonaws.com`.
+   > 1. Go to **Settings > Capabilities > Domain allowlist** and add `<host>`.
    >    On a Team or Enterprise plan, the change takes effect only if an organization owner makes it, in **Organization settings > Capabilities > Domain allowlist**.
    > 2. Open a new chat. The change does not apply to the current one.
    >
