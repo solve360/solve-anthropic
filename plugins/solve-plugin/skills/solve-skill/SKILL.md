@@ -227,11 +227,11 @@ File and Photo activities returned by Solve CRM MCP tools link to files hosted o
 - `s3-eu-west-2.amazonaws.com`
 - `s3-sa-east-1.amazonaws.com`
 
-**Always** download the file in the code execution sandbox (with `curl`, for example), then open the downloaded copy there — view images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
+**Always** save a copy of the file in the code execution sandbox and read that copy there. The file is a document or an image: look at images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
 
 Reading a file this way requires the link's host (for example `s3-ca-central-1.amazonaws.com`) on the user's Claude domain allowlist.
 
-If the download never reaches the host — DNS failure, connection refused, request blocked by the proxy — the domain is not allowed. You **MUST**:
+If the request never reaches the host — DNS failure, connection refused, request blocked by the proxy — the domain is not allowed. You **MUST**:
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.

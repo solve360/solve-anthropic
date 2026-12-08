@@ -3,7 +3,7 @@
   "name": "solve-plugin",
   "displayName": "Solve CRM",
   "description": "Work with Solve CRM from Claude via the Solve CRM remote MCP server: search and retrieve records (contacts, companies, projects, tickets), create and update records, add and modify activities (tasks, notes, follow-ups, deals), and pull calendar, deals and time-tracking insights — with a skill that governs correct tool use",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "author": {
     "name": "Norada Corporation",
     "email": "support@norada.com",
@@ -16,7 +16,7 @@
   "termsOfServiceUrl": "https://solve360.com/terms-of-use/",
   "repository": "https://github.com/solve360/solve-anthropic",
   "license": "MIT",
-  "icon": "./solveLogo.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["solve", "solve crm", "solve360", "crm", "mcp", "search", "contacts", "companies", "tickets", "activities", "tasks", "deals", "sales", "time-tracking"],
   "mcpServers": {
     "solve-mcp": {
