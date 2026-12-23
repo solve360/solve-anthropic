@@ -177,8 +177,8 @@ and explicit confirmation before deletes — so Claude uses the API the way Solv
 
 ## Support
 
-Maintained by **Norada Corp**. Questions or issues:
-[support@norada.com](mailto:support@norada.com) · [Solve CRM MCP](https://solve360.com/api/mcp-server-for-ai-agents/)
+Maintained by **Norada Corporation**. Questions or issues:
+[customercare@norada.com](mailto:customercare@norada.com) · [Solve CRM MCP](https://solve360.com/api/mcp-server-for-ai-agents/)
 
 ---
 
