@@ -155,7 +155,7 @@ Before you start:
 - Read `solve360_docs("activity")`, as for any activity.
 - Pick a valid parent. Files can **only** be added to a record (`Record > File`) or to a task (`Record > Task List > Task > File`). **Never** add a file to any other activity.
 - Photos can **only** be added to a Photo List (`Record > Photo List > Photo`). **Never** add a photo to any other record or activity.
-- You need the file at a local path you can read, a shell that can run `curl`, and network access to the host of the upload URL (`data.action` in step 2), which is one of the S3 hosts listed under "Rules for Reading Files Stored in Solve CRM". If any of these is missing, tell the user you cannot upload the file and stop. **Never** create the File activity in that case.
+- You need the file at a local path you can read and a shell that can run `curl`. If either of these is missing, tell the user you cannot upload the file and stop. **Never** create the File activity in that case.
 
 Handle **one file at a time**. Finish every step for one file before starting the next. **Never** create several File activities first and upload afterwards: the upload URL is short-lived.
 
@@ -210,32 +210,17 @@ If `categories` argument is not empty, `itemtypes` argument **MUST be one of**: 
 
 This section applies **only if you are Claude** (the AI model made by Anthropic) **running in the Claude app** (Claude Code, claude.ai on the web, Claude desktop, or Cowork). If you are a different model, skip this section.
 
-File and Photo activities returned by Solve CRM MCP tools link to files hosted on Amazon S3. The link's host is exactly one of these, depending on where the user's Solve CRM data is stored:
-
-- `s3.amazonaws.com`
-- `s3-us-east-2.amazonaws.com`
-- `s3-us-west-1.amazonaws.com`
-- `s3-us-west-2.amazonaws.com`
-- `s3-ca-central-1.amazonaws.com`
-- `s3-ap-south-1.amazonaws.com`
-- `s3-ap-northeast-1.amazonaws.com`
-- `s3-ap-northeast-2.amazonaws.com`
-- `s3-ap-southeast-1.amazonaws.com`
-- `s3-ap-southeast-2.amazonaws.com`
-- `s3-eu-central-1.amazonaws.com`
-- `s3-eu-west-1.amazonaws.com`
-- `s3-eu-west-2.amazonaws.com`
-- `s3-sa-east-1.amazonaws.com`
+File and Photo activities returned by Solve CRM MCP tools have URLs pointing to the actual files.
 
 **Always** save a copy of the file in the code execution sandbox and read that copy there. The file is a document or an image: look at images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
 
-Reading a file this way requires the link's host (for example `s3-ca-central-1.amazonaws.com`) on the user's Claude domain allowlist.
+Reading a file this way requires the link's host on the user's Claude domain allowlist.
 
 If the request never reaches the host — DNS failure, connection refused, request blocked by the proxy — the domain is not allowed. You **MUST**:
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.
-3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link, which is one of the S3 hosts listed above. Name only that one host. **Never** suggest a wildcard, a whole domain, or turning off or widening network restrictions:
+3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link. Name only that one host. **Never** suggest a wildcard, a whole domain, or turning off network restrictions:
 
    > To let Claude read files stored in Solve CRM:
    > 1. Go to **Settings > Capabilities > Domain allowlist** and add `<host>`.
