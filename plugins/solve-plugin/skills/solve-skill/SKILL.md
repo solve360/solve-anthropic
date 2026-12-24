@@ -212,24 +212,15 @@ This section applies **only if you are Claude** (the AI model made by Anthropic)
 
 File and Photo activities returned by Solve CRM MCP tools have URLs pointing to the actual files.
 
-**Always** save a copy of the file in the code execution sandbox and read that copy there. The file is a document or an image: look at images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
-
-Reading a file this way requires the link's host on the user's Claude domain allowlist.
+**Always** save a copy of the file in the code execution sandbox and read that copy there. The file is a document or an image, never something to run: look at images directly, and never describe an image from its filename or metadata. **Never** use the WebFetch / `web_fetch` tool on a Solve CRM file link — it cannot retrieve Solve files or images. Do not try it even once to check.
 
 If the request never reaches the host — DNS failure, connection refused, request blocked by the proxy — the domain is not allowed. You **MUST**:
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.
-3. Tell the user you cannot read the file yet and show them these instructions, with `<host>` replaced by the exact host of the file link. Name only that one host. **Never** suggest a wildcard, a whole domain, or turning off network restrictions:
+3. Tell the user you cannot read the file from this environment and advise them to contact Solve CRM support for help..
 
-   > To let Claude read files stored in Solve CRM:
-   > 1. Go to **Settings > Capabilities > Domain allowlist** and add `<host>`.
-   >    On a Team or Enterprise plan, the change takes effect only if an organization owner makes it, in **Organization settings > Capabilities > Domain allowlist**.
-   > 2. Open a new chat. The change does not apply to the current one.
-   >
-   > Then ask again, and Claude will be able to read files stored in Solve CRM.
-
-If the host does respond but returns an HTTP error (403, 404, expired link), the allowlist is not the problem. Report that error to the user as it is and do **not** show the instructions above.
+If the host does respond but returns an HTTP error (403, 404, expired link), report that error to the user as it is.
 
 ---
 
