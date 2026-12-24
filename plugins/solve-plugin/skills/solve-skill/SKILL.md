@@ -172,16 +172,11 @@ Handle **one file at a time**. Finish every step for one file before starting th
 3. **Upload the file.** Send exactly **one** multipart/form-data POST to `data.action`:
    - Add every key/value pair from `data.data[0]` as a form field. Copy each value character for character and keep the same order. Do not decode, reformat, drop or add fields.
    - Add the file last, in the field named `file`.
+   - Capture the HTTP status code and the response body for step 4.
 
-   With `curl`, use `--form-string` for every `data.data[0]` field. **Never** use `-F` for these, because `-F` treats values that start with `@` or `<` as file references:
-   ```
-   curl -sS -w '\nHTTP %{http_code}\n' '<data.action>' \
-     --form-string '<key1>=<value1>' \
-     --form-string '<key2>=<value2>' \
-     -F 'file=@"<path>";type=<MIME type>'
-   ```
+   With `curl`, pass every `data.data[0]` field with `--form-string`. **Never** use `-F` for these, because `-F` treats values that start with `@` or `<` as file references. Use `-F` only for the file. Put each argument in single quotes. If a value contains `'`, write it as `'\''`.
+
    Use MIME type `application/pdf` for a PDF, `image/gif` for GIF, `image/jpeg` for JPEG, `image/png` for PNG.
-   Put each argument in single quotes. If a value contains `'`, write it as `'\''`.
 4. **Check the result.** Success means HTTP 200 with an empty body. Any other status, or any body text, is a failure: show the user the status and body, then stop. **Do not** retry and **do not** call `solve360_commit_activity`.
 5. **Commit the file.** Call `solve360_commit_activity` with the same `record_type_id` and `activity_type` as in step 2 and `activity_id` set to `id` from the step 2 response. The file or photo is not attached until this call succeeds. If it fails, show the error.
 
@@ -218,7 +213,7 @@ If the request never reaches the host — DNS failure, connection refused, reque
 
 1. Stop trying to read the file. Do not retry the link and do not try other ways to get its contents.
 2. **Never** guess or describe the file's contents.
-3. Tell the user you cannot read the file from this environment and advise them to contact Solve CRM support for help..
+3. Tell the user you cannot read the file from this environment and advise them to contact Solve CRM support for help.
 
 If the host does respond but returns an HTTP error (403, 404, expired link), report that error to the user as it is.
 
